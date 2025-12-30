@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora IMC</title>
+    <style>
+        /* 1. VISUAL GERAL */
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #e0f7fa; /* Azul clarinho "hospitalar" */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        /* 2. O CARTÃO PRINCIPAL */
+        .painel {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 350px;
+            text-align: center;
+        }
+
+        h2 { color: #006064; margin-bottom: 20px; }
+
+        /* 3. CAMPOS DE DIGITAR */
+        .input-grupo {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-weight: bold;
+        }
+
+        input {
+            width: 90%; /* Deixa um espacinho nas bordas */
+            padding: 10px;
+            border: 2px solid #b2ebf2;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        input:focus { border-color: #00bcd4; }
+
+        /* 4. O BOTÃO GRANDE */
+        button {
+            width: 100%;
+            padding: 15px;
+            background-color: #00bcd4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        button:hover { background-color: #0097a7; }
+
+        /* 5. ÁREA DO RESULTADO (Começa escondida ou vazia) */
+        #resultado {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: #f1f1f1;
+            display: none; /* Segredo: Começa invisível! */
+        }
+
+        .destaque-valor {
+            font-size: 32px;
+            font-weight: bold;
+            color: #006064;
+            display: block; /* Fica em uma linha separada */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="painel">
+        <h2>Calculadora de IMC ⚖️</h2>
+        
+        <div class="input-grupo">
+            <label>Seu Peso (kg):</label>
+            <input type="number" id="peso" placeholder="Ex: 55.5">
+        </div>
+
+        <div class="input-grupo">
+            <label>Sua Altura (m):</label>
+            <input type="number" id="altura" placeholder="Ex: 1.83">
+        </div>
+
+        <button onclick="calcularIMC()">Calcular Agora</button>
+
+        <div id="resultado">
+            Seu IMC é: 
+            <span class="destaque-valor" id="valorIMC">00.0</span>
+            <span id="classificacao">Normal</span>
+        </div>
+    </div>
+    <script>
+        function calcularIMC() {
+            // 1. PEGAR OS VALORES QUE VOCÊ DIGITOU
+            // O 'parseFloat' serve para garantir que o computador entenda como número decimal
+            const peso = parseFloat(document.getElementById('peso').value);
+            const altura = parseFloat(document.getElementById('altura').value);
+            const divResultado = document.getElementById('resultado');
+            const spanValor = document.getElementById('valorIMC');
+            const spanClassificacao = document.getElementById('classificacao');
+
+            // 2. PROTEÇÃO: Se a pessoa esqueceu de digitar, avisa e para tudo
+            if (!peso || !altura) {
+                alert("Por favor, preencha peso e altura!");
+                return;
+            }
+
+            // 3. A MATEMÁTICA (Fórmula do IMC)
+            // Peso dividido por (Altura vezes Altura)
+            // O .toFixed(2) serve para mostrar só 2 casas decimais (ex: 16.42)
+            const imc = (peso / (altura * altura)).toFixed(2);
+
+            // 4. A LÓGICA DE DECISÃO (Quem sou eu na tabela?)
+            let classificacao = '';
+            let cor = '';
+
+            if (imc < 18.5) {
+                classificacao = 'Abaixo do Peso (Magreza)';
+                cor = '#e74c3c'; // Vermelho (Alerta)
+            } else if (imc < 24.9) {
+                classificacao = 'Peso Normal (Parabéns!)';
+                cor = '#27ae60'; // Verde (Sucesso)
+            } else if (imc < 29.9) {
+                classificacao = 'Sobrepeso';
+                cor = '#f39c12'; // Laranja (Atenção)
+            } else {
+                classificacao = 'Obesidade';
+                cor = '#c0392b'; // Vermelho Escuro (Perigo)
+            }
+
+            // 5. MOSTRAR NA TELA
+            spanValor.innerText = imc;
+            spanClassificacao.innerText = classificacao;
+            
+            // Muda a cor do texto para combinar com o resultado
+            spanValor.style.color = cor;
+            spanClassificacao.style.color = cor;
+
+            // Faz a caixa de resultado aparecer (ela estava com display: none)
+            divResultado.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
